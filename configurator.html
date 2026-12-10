@@ -660,7 +660,8 @@
      darker --text-muted it used before the contrast lift. */
   .field-label[data-tip],
   .toggle-label[data-tip],
-  .group-title[data-tip] {
+  .group-title[data-tip],
+  .sash-tip[data-tip] {
     cursor: help;
     text-decoration: underline dotted var(--silver-dim);
     text-decoration-thickness: 1px;
@@ -670,7 +671,8 @@
 
   .field-label[data-tip]:hover,
   .toggle-label[data-tip]:hover,
-  .group-title[data-tip]:hover {
+  .group-title[data-tip]:hover,
+  .sash-tip[data-tip]:hover {
     color: var(--platinum);
     text-decoration-color: var(--gold);
   }
@@ -4909,51 +4911,84 @@ const SASH_SLOTS = [
   // Personal — the instance operator's own watchlist (WATCHLIST_SOURCE on the
   // server). Inert on instances that have none; the label says so once
   // server-caps have loaded.
-  { id:'watchlist',      label:'Watchlist',                         color:'#e8963a' },
+  { id:'watchlist',      label:'Watchlist',                         color:'#e8963a',
+    tip:'On the watchlist this server is set up to follow. Does nothing if the server has no watchlist.' },
   // Prestige — rare and timeless, so they outrank everything else.
-  { id:'wins',           label:'Best Picture / Major Emmy Win',     color:'#c9a84c' },
-  { id:'gg_wins',        label:'Major Golden Globe Win',            color:'#c9a84c' },
-  { id:'festival',       label:'Festival Winner',                   color:'#c9a84c' },
-  { id:'pic_noms',       label:'Best Picture / Major Emmy Nom',     color:'#9a9a9a' },
-  { id:'metacritic',     label:'Metacritic Must-See',               color:'#9a9a9a' },
-  { id:'gg_noms',        label:'Major Golden Globe Nom',            color:'#9a9a9a' },
+  { id:'wins',           label:'Best Picture / Major Emmy Win',     color:'#c9a84c',
+    tip:'Films that won the Best Picture Oscar, and shows that won a major Emmy.' },
+  { id:'gg_wins',        label:'Major Golden Globe Win',            color:'#c9a84c',
+    tip:'Won a Golden Globe in one of the top film or TV categories.' },
+  { id:'festival',       label:'Festival Winner',                   color:'#c9a84c',
+    tip:'Films that won a prize at a major film festival, such as Cannes or Venice. Names the festival, and the top prize when it won that.' },
+  { id:'pic_noms',       label:'Best Picture / Major Emmy Nom',     color:'#9a9a9a',
+    tip:'Films nominated for the Best Picture Oscar, and shows nominated for a major Emmy.' },
+  { id:'metacritic',     label:'Metacritic Must-See',               color:'#9a9a9a',
+    tip:'Titles Metacritic has marked Must-See for their very high critic scores. Reads Must-See.' },
+  { id:'gg_noms',        label:'Major Golden Globe Nom',            color:'#9a9a9a',
+    tip:'Nominated for a Golden Globe in one of the top film or TV categories.' },
   // Timely — narrow, time-boxed windows. Above the curated lists below so a
   // notable-cast match can't bury "this is new right now".
-  { id:'trending',       label:'TMDB Trending Top {{TRENDING_FETCH_COUNT}}', color:'#5aaaff' },
-  { id:'trending_broad', label:'TMDB Trending {{TRENDING_FETCH_COUNT_PLUS_ONE}}-{{TRENDING_BROAD_FETCH_COUNT}}', color:'#5aaaff' },
-  { id:'new_release',    label:'Newly Streaming (New)',             color:'#e05555' },
-  { id:'just_added',     label:'Just Added',                        color:'#e05555' },
-  { id:'new_season',     label:'New Season',                        color:'#e05555' },
-  { id:'season_finale',  label:'Season Finale',                     color:'#e05555' },
+  { id:'trending',       label:'TMDB Trending Top {{TRENDING_FETCH_COUNT}}', color:'#5aaaff',
+    tip:'Among the top {{TRENDING_FETCH_COUNT}} titles trending today. Shows its rank, like #3 Today.' },
+  { id:'trending_broad', label:'TMDB Trending {{TRENDING_FETCH_COUNT_PLUS_ONE}}-{{TRENDING_BROAD_FETCH_COUNT}}', color:'#5aaaff',
+    tip:'Trending today, but further down the list: ranks {{TRENDING_FETCH_COUNT_PLUS_ONE}} to {{TRENDING_BROAD_FETCH_COUNT}}. Shows its rank, like #42 Today.' },
+  { id:'new_release',    label:'Newly Streaming (New)',             color:'#e05555',
+    tip:'Came out in the last two weeks: a film that has just been released or become watchable at home, or a show that has just premiered. Reads New.' },
+  { id:'just_added',     label:'Just Added',                        color:'#e05555',
+    tip:'Films that became available to stream or buy digitally in the last two weeks.' },
+  { id:'new_season',     label:'New Season',                        color:'#e05555',
+    tip:'A show whose season 2 or later started in the last two weeks, or starts in the next two.' },
+  { id:'season_finale',  label:'Season Finale',                     color:'#e05555',
+    tip:'A show that has ended or been cancelled and aired its last episode in the past two weeks.' },
   // Curated taste — common matches, so they sit under the timely tier.
-  { id:'studio',         label:'Notable Studio Name',               color:'#9060cc' },
-  { id:'director',       label:'Notable Director Name',             color:'#9060cc' },
-  { id:'cast',           label:'Notable Cast Name',                 color:'#4ab87a' },
+  { id:'studio',         label:'Notable Studio Name',               color:'#9060cc',
+    tip:'Made by a well-known studio, such as A24 or Pixar. Shows the studio name.' },
+  { id:'director',       label:'Notable Director Name',             color:'#9060cc',
+    tip:'Directed by a well-known director. Shows their name.' },
+  { id:'cast',           label:'Notable Cast Name',                 color:'#4ab87a',
+    tip:'A well-known actor is in the main cast. Shows their name.' },
   // Static flavour — always true, never urgent.
-  { id:'blockbuster',    label:'Blockbuster (Top {{BLOCKBUSTER_TOP_N}} Grossing of Its Year)', color:'#5aaaff' },
-  { id:'cult',           label:'Cult Classic',                      color:'#5aaaff' },
-  { id:'foreign',        label:'Foreign Language',                  color:'#3ab0a8' },
-  { id:'true_story',     label:'True Story',                        color:'#3ab0a8' },
-  { id:'short_film',     label:'Short Film',                        color:'#3ab0a8' },
-  { id:'mini_series',    label:'Miniseries',                        color:'#3ab0a8' },
-  { id:'binge_ready',    label:'Binge Ready',                       color:'#3ab0a8' },
+  { id:'blockbuster',    label:'Blockbuster (Top {{BLOCKBUSTER_TOP_N}} Grossing of Its Year)', color:'#5aaaff',
+    tip:'Films among the {{BLOCKBUSTER_TOP_N}} highest-grossing films of the year they came out.' },
+  { id:'cult',           label:'Cult Classic',                      color:'#5aaaff',
+    tip:'Titles tagged as a cult classic or cult film.' },
+  { id:'foreign',        label:'Foreign Language',                  color:'#3ab0a8',
+    tip:'Originally made in a language other than English. Shows the language, like Korean or French.' },
+  { id:'true_story',     label:'True Story',                        color:'#3ab0a8',
+    tip:'Titles tagged as based on a true story.' },
+  { id:'short_film',     label:'Short Film',                        color:'#3ab0a8',
+    tip:'Films under 40 minutes long.' },
+  { id:'mini_series',    label:'Miniseries',                        color:'#3ab0a8',
+    tip:'A show with a single season, usually 8 episodes or fewer.' },
+  { id:'binge_ready',    label:'Binge Ready',                       color:'#3ab0a8',
+    tip:'A show with 3 or more seasons, averaging 6 to 20 episodes a season.' },
   // Broad lifecycle / release-status fallbacks — match almost everything, so
   // they sit last and only surface when nothing above did.
-  { id:'returning',      label:'Returning',                         color:'#e05555' },
-  { id:'airing',         label:'Airing',                            color:'#e05555' },
+  { id:'returning',      label:'Returning',                         color:'#e05555',
+    tip:'A show partway through season 2 or later, with an episode in the last two weeks or the next two. When a season has only just started, New Season shows instead.' },
+  { id:'airing',         label:'Airing',                            color:'#e05555',
+    tip:'A show on air right now: an episode came out in the last two weeks, or the next one is due soon. On a break mid-season it shows the return date, like Jan 8 Returns.' },
   // Under Airing, which dates a new series' next episode; Premiere shows when
   // nothing is airing (a whole season out at once).
-  { id:'premiere',       label:'Premiere',                          color:'#e05555' },
-  { id:'cancelled',      label:'Cancelled',                         color:'#e05555' },
-  { id:'ended',          label:'Ended',                             color:'#e05555' },
-  { id:'physical',       label:'Physical',                          color:'#e05555' },
-  { id:'streaming',      label:'Streaming',                         color:'#e05555' },
-  { id:'cinema',         label:'Cinema',                            color:'#e05555' },
-  { id:'production',     label:'Production',                        color:'#e05555' },
+  { id:'premiere',       label:'Premiere',                          color:'#e05555',
+    tip:'A brand-new show that first aired in the last two weeks.' },
+  { id:'cancelled',      label:'Cancelled',                         color:'#e05555',
+    tip:'A show that was cancelled, so its story may be left unfinished.' },
+  { id:'ended',          label:'Ended',                             color:'#e05555',
+    tip:'A show that has finished its run.' },
+  { id:'physical',       label:'Physical',                          color:'#e05555',
+    tip:'Films out on disc (Blu-ray or DVD).' },
+  { id:'streaming',      label:'Streaming',                         color:'#e05555',
+    tip:'Films you can watch at home, digitally or on a streaming service. Also used once a film has been in cinemas long enough that it is very likely out at home.' },
+  { id:'cinema',         label:'Cinema',                            color:'#e05555',
+    tip:'Films only showing in cinemas so far, not yet out at home.' },
+  { id:'production',     label:'Production',                        color:'#e05555',
+    tip:'Not released yet: a film not out anywhere, or a show that has not premiered. Shows the date when one is known, like Dec 25 Premiere.' },
   // Last, matching config.SASH_PRIORITY, so saved "slot@N" moves keep their
   // positions. Split out of Airing: a show between seasons with the next one
   // announced ("Season 3 Mar 4", or just "Renewed").
-  { id:'renewed',        label:'Renewed',                           color:'#e05555' },
+  { id:'renewed',        label:'Renewed',                           color:'#e05555',
+    tip:'A show between seasons whose next season has been announced. Shows the date when known, like Mar 4 Season 3.' },
 ];
 
 // All sash slots are enabled by default.  "release_status" sits last in the
@@ -5767,6 +5802,15 @@ function getWeights(containerId, sources) {
   return out;
 }
 
+// The tip sits on an inner span around the words, not on .sash-label itself:
+// that one is flex:1 and runs to the ✕ button, so hovering empty row space
+// opened the tooltip and it was anchored to the full width.
+function sashLabelHtml(slot) {
+  return slot.tip
+    ? `<span class="sash-tip" data-tip="${escHtml(slot.tip)}">${slot.label}</span>`
+    : slot.label;
+}
+
 function buildSashList() {
   const container = document.getElementById('sash-priority-list');
   container.innerHTML = '';
@@ -5784,7 +5828,7 @@ function buildSashList() {
       <span class="sash-drag-handle" title="Drag to reorder">⠿</span>
       <span class="sash-rank">${idx + 1}</span>
       <span class="sash-type-dot" style="color:${slot.color}"></span>
-      <span class="sash-label">${slot.label}</span>
+      <span class="sash-label">${sashLabelHtml(slot)}</span>
       <button class="sash-disable-btn" title="Disable this sash" onclick="disableSash('${slotId}')">✕</button>
     `;
     item.addEventListener('dragstart', onDragStart);
@@ -5811,7 +5855,7 @@ function buildSashList() {
       item.dataset.id = slot.id;
       item.innerHTML = `
         <span class="sash-type-dot" style="color:${slot.color}"></span>
-        <span class="sash-label">${slot.label}</span>
+        <span class="sash-label">${sashLabelHtml(slot)}</span>
         <button class="sash-enable-btn" title="Re-enable this sash" onclick="enableSash('${slot.id}')">+</button>
       `;
       section.appendChild(item);
