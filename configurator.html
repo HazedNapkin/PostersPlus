@@ -3761,42 +3761,42 @@ try{if(localStorage.getItem('postersplus_theme')==='light')document.documentElem
             <div class="cfg-sep">
               <span class="group-title">Behaviour</span>
               <div class="toggle-row portrait-only" id="sash-cinema-greyscale-row">
-                <span class="toggle-label" data-tip="Applies to cinema and production. Requires the Release Status sash to be enabled.">Greyscale Poster if Unavailable</span>
+                <span class="toggle-label" data-tip="Turns the poster art black and white while a title can't be watched at home yet: a film only in cinemas or not released, or a show that hasn't premiered. Needs at least one release status sash (Cinema, Production, Streaming, Airing and so on) left on in the sash list.">Greyscale Poster if Unavailable</span>
                 <label class="toggle-switch">
                   <input type="checkbox" id="tog-cinema-greyscale" checked onchange="build(); queuePreviewReload()">
                   <div class="toggle-track"><div class="toggle-thumb"></div></div>
                 </label>
               </div>
               <div class="toggle-row portrait-only" id="sash-greyscale-logo-row">
-                <span class="toggle-label" data-tip="Greys the title logo while a title is unavailable (in cinemas or production, or no quality found with Greyscale if No Quality). Works with or without Greyscale Poster if Unavailable: on its own it greys just the logo over colour art. Requires the Release Status sash to be enabled.">Greyscale Logo if Unavailable</span>
+                <span class="toggle-label" data-tip="Turns the title logo black and white on the same titles as Greyscale Poster: a film only in cinemas or not released, or a show that hasn't premiered. On its own it greys just the logo over colour art. With Greyscale if No Quality on (Extras tab), titles with no stream quality found are greyed too. Needs at least one release status sash left on in the sash list.">Greyscale Logo if Unavailable</span>
                 <label class="toggle-switch">
                   <input type="checkbox" id="tog-greyscale-logo" onchange="build(); queuePreviewReload()">
                   <div class="toggle-track"><div class="toggle-thumb"></div></div>
                 </label>
               </div>
               <div class="toggle-row portrait-only" id="sash-greyscale-rating-row">
-                <span class="toggle-label" data-tip="Greys the rating while a title is unavailable, on the same triggers as the logo: the Rating Bar and its glow, a coloured score, rating badges and the Bar. With Greyscale Poster and Greyscale Logo on too, the whole poster goes grey, the sash, badge and trending rank included. Requires the Release Status sash to be enabled.">Greyscale Rating if Unavailable</span>
+                <span class="toggle-label" data-tip="Turns the score black and white on the same titles as Greyscale Logo: the Rating Bar and its glow, a coloured score, rating badges and the Bar. Turn on all three Greyscale options and the whole poster goes grey, including the sash, badge and trending rank. Needs at least one release status sash left on in the sash list.">Greyscale Rating if Unavailable</span>
                 <label class="toggle-switch">
                   <input type="checkbox" id="tog-greyscale-rating" onchange="build(); queuePreviewReload()">
                   <div class="toggle-track"><div class="toggle-thumb"></div></div>
                 </label>
               </div>
               <div class="toggle-row" id="sash-release-cinema-only-row">
-                <span class="toggle-label" data-tip="Only show the release status sash for titles in cinemas or in production. Leaving it off also shows Streaming / Physical / Airing / Ended / Cancelled; enabling it suppresses those whatever their sash order.">Release Status: Unavailable Only</span>
+                <span class="toggle-label" data-tip="Only show a release status sash while a title isn't out at home yet (Cinema or Production). Titles that are already out skip Streaming, Physical, Airing, Renewed, Ended and Cancelled, wherever those sit in your list, so the next sash down shows instead. Greyscale is not affected.">Release Status: Unavailable Only</span>
                 <label class="toggle-switch">
                   <input type="checkbox" id="tog-release-cinema-only" onchange="build(); queuePreviewReload()">
                   <div class="toggle-track"><div class="toggle-thumb"></div></div>
                 </label>
               </div>
               <div class="toggle-row" id="sash-release-dates-row">
-                <span class="toggle-label" data-tip="When TMDB has a release date for a movie that is in cinemas or in production, the sash shows it and what it opens instead of the status — “Cinema Oct 16”, “Streams Oct 23”, or “Cinema Dec 2027” when it is a year or more away. In cinemas, the date is the next digital or disc release; in production, the first release anywhere. Series are dated the same way (“Premieres Dec 25”, “Season 3 Mar 4”), and the Premiere sash shows when a new series started (“Premiered Oct 2”).">Release Status: Show Date</span>
+                <span class="toggle-label" data-tip="When TMDB knows the date of a title's next step, the sash shows that date instead of the plain status. Films in cinemas show when they come home (“Streams Oct 23”, “Physical Nov 3”); films not out yet show their first release (“Cinema Oct 16”). Shows read “Premieres Dec 25”, “Season 3 Mar 4”, or “Returns Jan 8” after a mid-season break, and the Premiere sash reads “Premiered Oct 2”. Dates a year or more away show the month and year. Off: just the status.">Release Status: Show Date</span>
                 <label class="toggle-switch">
                   <input type="checkbox" id="tog-release-dates" checked onchange="updateSashBadgeFields(); build(); queuePreviewReload()">
                   <div class="toggle-track"><div class="toggle-thumb"></div></div>
                 </label>
               </div>
               <div class="toggle-row" id="sash-airing-dates-row">
-                <span class="toggle-label" data-tip="A series that is on air shows when its next episode airs — “Airing Oct 15” — when TMDB has scheduled it. The date shows through the day the episode airs. Without a scheduled episode the sash reads Airing as usual.">Release Status: Next Episode Date</span>
+                <span class="toggle-label" data-tip="A show that is on air shows when its next episode comes out, like “Airing Oct 15”, once TMDB has it scheduled. The date stays up through the day the episode airs. With nothing scheduled the sash just reads Airing. Only offered while Show Date is on.">Release Status: Next Episode Date</span>
                 <label class="toggle-switch">
                   <input type="checkbox" id="tog-airing-dates" checked onchange="build(); queuePreviewReload()">
                   <div class="toggle-track"><div class="toggle-thumb"></div></div>
@@ -4012,21 +4012,21 @@ try{if(localStorage.getItem('postersplus_theme')==='light')document.documentElem
                 </label>
               </div>
               <div class="toggle-row">
-                <span class="toggle-label" data-tip="Greyscales the art while a film is still in cinemas or not out yet, so it reads as not available to watch at home. Unlike on a portrait it doesn't need the Release Status sash. Consider Available if Source Found (Extras tab) applies here too.">Greyscale Poster if Unavailable</span>
+                <span class="toggle-label" data-tip="Turns the art black and white while a title can't be watched at home yet: a film only in cinemas or not released, or a show that hasn't premiered. Unlike on a portrait, it doesn't need a release status sash. Consider Available if Source Found (Extras tab) applies here too.">Greyscale Poster if Unavailable</span>
                 <label class="toggle-switch">
                   <input type="checkbox" id="tog-landscape-greyscale" onchange="build(); queuePreviewReload()">
                   <div class="toggle-track"><div class="toggle-thumb"></div></div>
                 </label>
               </div>
               <div class="toggle-row">
-                <span class="toggle-label" data-tip="Greys the title logo while a film is still in cinemas or not out yet (or no quality is found, with Greyscale if No Quality). Works with or without Greyscale Poster if Unavailable: on its own it greys just the logo over colour art.">Greyscale Logo if Unavailable</span>
+                <span class="toggle-label" data-tip="Turns the title logo black and white on the same titles as Greyscale Poster: a film only in cinemas or not released, or a show that hasn't premiered. On its own it greys just the logo over colour art. With Greyscale if No Quality on, titles with no stream quality found are greyed too.">Greyscale Logo if Unavailable</span>
                 <label class="toggle-switch">
                   <input type="checkbox" id="tog-landscape-greyscale-logo" onchange="build(); queuePreviewReload()">
                   <div class="toggle-track"><div class="toggle-thumb"></div></div>
                 </label>
               </div>
               <div class="toggle-row">
-                <span class="toggle-label" data-tip="Greys the rating while a film is still in cinemas or not out yet (or no quality is found, with Greyscale if No Quality): the Rating Bar and its glow, rating badges and the Bar. With Greyscale Poster and Greyscale Logo on too, the whole poster goes grey, the sash, badge and trending rank included.">Greyscale Rating if Unavailable</span>
+                <span class="toggle-label" data-tip="Turns the score black and white on the same titles as Greyscale Logo: the Rating Bar and its glow, rating badges and the Bar. Turn on all three Greyscale options and the whole poster goes grey, including the badge and trending rank.">Greyscale Rating if Unavailable</span>
                 <label class="toggle-switch">
                   <input type="checkbox" id="tog-landscape-greyscale-rating" onchange="build(); queuePreviewReload()">
                   <div class="toggle-track"><div class="toggle-thumb"></div></div>
@@ -4158,7 +4158,7 @@ try{if(localStorage.getItem('postersplus_theme')==='light')document.documentElem
                 </div>
               </div>
               <div class="toggle-row" id="consider-available-field" style="display:none">
-                <span class="toggle-label" data-tip="Overrides Greyscale Poster if Unavailable in the Sash panel when WebDL or Remux is found in quality.">Consider Available if Source Found</span>
+                <span class="toggle-label" data-tip="Keeps a title in colour when a WEB-DL or Remux copy has been found, even though its release status still says Cinema or Production. Applies to all three Greyscale if Unavailable options, on portrait and landscape.">Consider Available if Source Found</span>
                 <label class="toggle-switch">
                   <input type="checkbox" id="tog-cinema-greyscale-skip" onchange="build(); queuePreviewReload()">
                   <div class="toggle-track"><div class="toggle-thumb"></div></div>
@@ -4967,7 +4967,7 @@ const SASH_SLOTS = [
   { id:'returning',      label:'Returning',                         color:'#e05555',
     tip:'A show partway through season 2 or later, with an episode in the last two weeks or the next two. When a season has only just started, New Season shows instead.' },
   { id:'airing',         label:'Airing',                            color:'#e05555',
-    tip:'A show on air right now: an episode came out in the last two weeks, or the next one is due soon. On a break mid-season it shows the return date, like Jan 8 Returns.' },
+    tip:'A show on air right now: an episode came out in the last two weeks, or the next one is due soon. On a break mid-season it shows the return date, like Returns Jan 8.' },
   // Under Airing, which dates a new series' next episode; Premiere shows when
   // nothing is airing (a whole season out at once).
   { id:'premiere',       label:'Premiere',                          color:'#e05555',
@@ -4983,12 +4983,12 @@ const SASH_SLOTS = [
   { id:'cinema',         label:'Cinema',                            color:'#e05555',
     tip:'Films only showing in cinemas so far, not yet out at home.' },
   { id:'production',     label:'Production',                        color:'#e05555',
-    tip:'Not released yet: a film not out anywhere, or a show that has not premiered. Shows the date when one is known, like Dec 25 Premiere.' },
+    tip:'Not released yet: a film not out anywhere, or a show that has not premiered. Shows the date when one is known, like Premieres Dec 25.' },
   // Last, matching config.SASH_PRIORITY, so saved "slot@N" moves keep their
   // positions. Split out of Airing: a show between seasons with the next one
   // announced ("Season 3 Mar 4", or just "Renewed").
   { id:'renewed',        label:'Renewed',                           color:'#e05555',
-    tip:'A show between seasons whose next season has been announced. Shows the date when known, like Mar 4 Season 3.' },
+    tip:'A show between seasons whose next season has been announced. Shows the date when known, like Season 3 Mar 4.' },
 ];
 
 // All sash slots are enabled by default.  "release_status" sits last in the
